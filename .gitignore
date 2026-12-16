@@ -1,0 +1,18 @@
+# Generated output from 1.x checkouts
+/node_modules/
+/dist/
+
+# Build output
+release
+/linux/build/
+/macos/build/
+xcuserdata/
+
+# Logs and caches
+*.log
+__pycache__/
+
+# OS / editors
+.DS_Store
+.idea
+.vscode
