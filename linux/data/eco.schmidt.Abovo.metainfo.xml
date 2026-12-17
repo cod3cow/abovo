@@ -39,6 +39,12 @@
     </screenshot>
   </screenshots>
   <releases>
+    <release version="2.1.1" type="stable" date="2026-12-17">
+      <description>
+        <p>The app icon now looks right in small sizes on macOS, such as in Finder lists. The Linux package uses the GNOME 51 runtime.</p>
+        <p xml:lang="de">Das App-Symbol wird unter macOS jetzt auch in kleinen Größen richtig dargestellt, etwa in Finder-Listen. Das Linux-Paket nutzt die GNOME-51-Laufzeitumgebung.</p>
+      </description>
+    </release>
     <release version="2.1.0" type="stable" date="2026-12-17">
       <description>
         <p>FromScratch is now called Abovo. On its first start, Abovo copies your note and settings from FromScratch.</p>

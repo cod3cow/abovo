@@ -27,7 +27,7 @@ On Linux, install the bundle with Flatpak. Flathub supplies the GNOME runtime.
 
 ```sh
 flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
-flatpak install --user ./Abovo-2.1.0-x86_64.flatpak
+flatpak install --user ./Abovo-2.1.1-x86_64.flatpak
 flatpak run eco.schmidt.Abovo
 ```
 

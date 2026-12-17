@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Abovo 2.1.0\n"
+"Project-Id-Version: Abovo 2.1.1\n"
 "PO-Revision-Date: 2026-12-16 15:51+0100\n"
 "Last-Translator: Abovo contributors\n"
 "Language-Team: German\n"

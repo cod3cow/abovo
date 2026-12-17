@@ -1,5 +1,5 @@
 project('abovo', ['c', 'vala'],
-  version: '2.1.0',
+  version: '2.1.1',
   meson_version: '>= 1.3',
   default_options: ['buildtype=debug'])
 
