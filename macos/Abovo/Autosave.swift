@@ -44,7 +44,7 @@ final class Autosave {
   private let readNote: () -> String
   private let readFolds: () -> [FoldPosition]
   private let showError: (Error?) -> Void
-  private let writer = DispatchQueue(label: "eco.schmidt.FromScratch.save")
+  private let writer = DispatchQueue(label: "eco.schmidt.Abovo.save")
   private var timer: Timer?
   private var windowTimer: Timer?
   private var settings = Settings()

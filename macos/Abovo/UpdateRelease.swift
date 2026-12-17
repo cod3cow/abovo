@@ -21,9 +21,9 @@ struct ReleaseVersion: Comparable, CustomStringConvertible {
 }
 
 struct UpdateRelease {
-  static let website = URL(string: "https://github.com/cod3cow/fromscratch")!
+  static let website = URL(string: "https://github.com/cod3cow/abovo")!
   static let support = website.appendingPathComponent("issues")
-  private static let endpoint = URL(string: "https://api.github.com/repos/cod3cow/fromscratch/releases/latest")!
+  private static let endpoint = URL(string: "https://api.github.com/repos/cod3cow/abovo/releases/latest")!
 
   let version: ReleaseVersion
   let page: URL

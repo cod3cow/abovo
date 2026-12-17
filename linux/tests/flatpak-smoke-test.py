@@ -6,14 +6,14 @@ import subprocess
 import tempfile
 
 
-APP_ID = "eco.schmidt.FromScratch"
+APP_ID = "eco.schmidt.Abovo"
 
 
 def main():
   fixture = Path(__file__).resolve().parents[2] / "shared/fixtures/data/v1.6.0-dark"
   data_home = Path.home() / ".var" / "app" / APP_ID / "data"
   data_home.mkdir(parents=True, exist_ok=True)
-  with tempfile.TemporaryDirectory(prefix="fromscratch-test-", dir=data_home) as temporary:
+  with tempfile.TemporaryDirectory(prefix="abovo-test-", dir=data_home) as temporary:
     profile = Path(temporary) / "profile"
     shutil.copytree(fixture, profile)
     note = profile / "content.txt"
@@ -25,7 +25,7 @@ def main():
     try:
       # Flatpak starts the app with a different PID from the launcher. Xvfb isolates the search.
       window = subprocess.check_output(
-        ["xdotool", "search", "--sync", "--onlyvisible", "--name", "^FromScratch$"],
+        ["xdotool", "search", "--sync", "--onlyvisible", "--name", "^Abovo$"],
         text=True, timeout=20,
       ).splitlines()[0]
       subprocess.run(["xdotool", "windowfocus", "--sync", window], check=True, timeout=5)

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>eco.schmidt.Abovo</id>
+  <name>Abovo</name>
+  <summary>Autosaving scratchpad for plain text</summary>
+  <summary xml:lang="de">Notizzettel mit automatischer Speicherung</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
+  <description>
+    <p>Abovo keeps a single plain-text note and saves it as you type. Use indentation to organise longer notes, fold sections, or turn lines into checkboxes.</p>
+    <p xml:lang="de">Abovo speichert deine Textnotiz beim Schreiben automatisch. Mit Einzügen kannst du längere Notizen gliedern, Abschnitte einklappen oder Zeilen mit Kontrollkästchen versehen.</p>
+  </description>
+  <developer id="eco.schmidt">
+    <name>Alexander Schmidt</name>
+  </developer>
+  <url type="homepage">https://github.com/cod3cow/abovo</url>
+  <url type="bugtracker">https://github.com/cod3cow/abovo/issues</url>
+  <launchable type="desktop-id">eco.schmidt.Abovo.desktop</launchable>
+  <provides>
+    <binary>abovo</binary>
+  </provides>
+  <translation type="gettext">abovo</translation>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="2.1.0" type="stable" date="2026-12-17">
+      <description>
+        <p>FromScratch is now called Abovo. On its first start, Abovo copies your note and settings from FromScratch.</p>
+        <p xml:lang="de">FromScratch heißt jetzt Abovo. Beim ersten Start übernimmt Abovo deine Notiz und Einstellungen aus FromScratch.</p>
+      </description>
+    </release>
+    <release version="2.0.0" type="stable" date="2026-12-16"/>
+  </releases>
+</component>

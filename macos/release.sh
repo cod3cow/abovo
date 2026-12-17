@@ -8,7 +8,7 @@ fi
 
 cd "$(dirname "$0")/.."
 tag=$1
-repo=cod3cow/fromscratch
+repo=cod3cow/abovo
 version=${tag#v}
 
 if ! git diff --quiet HEAD -- macos shared resources/icon.icns LICENSE; then
@@ -26,8 +26,8 @@ fi
 
 output=$(mktemp -d)
 trap 'rm -rf "$output"' EXIT
-FROMSCRATCH_RELEASE_DIR="$output" macos/package.sh
-name="FromScratch-$version-arm64"
+ABOVO_RELEASE_DIR="$output" macos/package.sh
+name="Abovo-$version-arm64"
 dmg="$output/$name.dmg"
 zip="$output/$name-mac.zip"
 if [[ ! -s "$dmg" || ! -s "$zip" ]]; then

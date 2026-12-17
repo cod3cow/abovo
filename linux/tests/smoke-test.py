@@ -32,7 +32,7 @@ def launch(binary, directory):
   try:
     window = subprocess.check_output(
       ["xdotool", "search", "--sync", "--onlyvisible", "--all",
-       "--pid", str(app.pid), "--name", "^FromScratch$"],
+       "--pid", str(app.pid), "--name", "^Abovo$"],
       text=True,
       timeout=10,
     ).splitlines()[0]
@@ -64,7 +64,7 @@ def main():
   binary = Path(sys.argv[1]).resolve()
   shared = Path(__file__).resolve().parents[2] / "shared"
   fixture = shared / "fixtures" / "data" / "v1.6.0-dark"
-  with tempfile.TemporaryDirectory(prefix="fromscratch-smoke-") as temporary:
+  with tempfile.TemporaryDirectory(prefix="abovo-smoke-") as temporary:
     legacy = Path(temporary) / "legacy"
     shutil.copytree(fixture, legacy)
     note = legacy / "content.txt"

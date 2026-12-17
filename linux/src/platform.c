@@ -7,7 +7,7 @@
 #include <stdlib.h>
 #include <unistd.h>
 
-#if FROMSCRATCH_X11
+#if ABOVO_X11
 #include <gdk/x11/gdkx.h>
 #include <X11/Xatom.h>
 #endif
@@ -20,17 +20,17 @@ static void remove_font_file(void) {
   g_clear_pointer(&font_file, g_free);
 }
 
-gboolean fromscratch_register_font(void) {
+gboolean abovo_register_font(void) {
   if (font_file != NULL)
     return TRUE;
 
   g_autoptr(GBytes) bytes = g_resources_lookup_data(
-    "/eco/schmidt/FromScratch/fonts/FiraCode-Regular.otf",
+    "/eco/schmidt/Abovo/fonts/FiraCode-Regular.otf",
     G_RESOURCE_LOOKUP_FLAGS_NONE, NULL);
   if (bytes == NULL)
     return FALSE;
 
-  int fd = g_file_open_tmp("fromscratch-font-XXXXXX", &font_file, NULL);
+  int fd = g_file_open_tmp("abovo-font-XXXXXX", &font_file, NULL);
   if (fd < 0)
     return FALSE;
   close(fd);
@@ -48,24 +48,24 @@ gboolean fromscratch_register_font(void) {
   return TRUE;
 }
 
-#if FROMSCRATCH_X11
+#if ABOVO_X11
 static GdkSurface *x11_surface(GtkWindow *window) {
   GdkSurface *surface = gtk_native_get_surface(GTK_NATIVE(window));
   return surface != NULL && GDK_IS_X11_SURFACE(surface) ? surface : NULL;
 }
 #endif
 
-gboolean fromscratch_is_x11(GdkDisplay *display) {
-#if FROMSCRATCH_X11
+gboolean abovo_is_x11(GdkDisplay *display) {
+#if ABOVO_X11
   return GDK_IS_X11_DISPLAY(display);
 #else
   return FALSE;
 #endif
 }
 
-gboolean fromscratch_x11_position(GtkWindow *window, int *x, int *y) {
+gboolean abovo_x11_position(GtkWindow *window, int *x, int *y) {
   *x = *y = 0;
-#if FROMSCRATCH_X11
+#if ABOVO_X11
   GdkSurface *surface = x11_surface(window);
   if (surface != NULL) {
     Display *display = gdk_x11_display_get_xdisplay(gdk_surface_get_display(surface));
@@ -82,8 +82,8 @@ gboolean fromscratch_x11_position(GtkWindow *window, int *x, int *y) {
   return FALSE;
 }
 
-void fromscratch_x11_move(GtkWindow *window, int x, int y) {
-#if FROMSCRATCH_X11
+void abovo_x11_move(GtkWindow *window, int x, int y) {
+#if ABOVO_X11
   GdkSurface *surface = x11_surface(window);
   if (surface == NULL)
     return;

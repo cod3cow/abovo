@@ -1,5 +1,5 @@
-project('fromscratch', ['c', 'vala'],
-  version: '2.0.0',
+project('abovo', ['c', 'vala'],
+  version: '2.1.0',
   meson_version: '>= 1.3',
   default_options: ['buildtype=debug'])
 
@@ -24,24 +24,24 @@ if gtk_x11.found() and x11.found()
 endif
 
 config = configuration_data()
-config.set_quoted('FROMSCRATCH_VERSION', meson.project_version())
-config.set_quoted('FROMSCRATCH_LOCALEDIR', get_option('prefix') / get_option('localedir'))
-config.set10('FROMSCRATCH_DEV', get_option('buildtype') == 'debug')
-config.set10('FROMSCRATCH_X11', gtk_x11.found() and x11.found())
+config.set_quoted('ABOVO_VERSION', meson.project_version())
+config.set_quoted('ABOVO_LOCALEDIR', get_option('prefix') / get_option('localedir'))
+config.set10('ABOVO_DEV', get_option('buildtype') == 'debug')
+config.set10('ABOVO_X11', gtk_x11.found() and x11.found())
 configure_file(output: 'config.h', configuration: config)
 subdir('po')
 
-resources = gnome.compile_resources('fromscratch-resources', 'resources.gresource.xml',
+resources = gnome.compile_resources('abovo-resources', 'resources.gresource.xml',
   source_dir: ['../shared', '../resources', '.'],
-  c_name: 'fromscratch')
+  c_name: 'abovo')
 
 note_store = files('src/note-store.vala', 'src/fold-document.vala', 'src/preferences.vala')
 navigation = files('src/jump-to-line.vala', 'src/note-search.vala')
 line_editing = files('src/line-editing.vala')
-platform = static_library('fromscratch-platform', 'src/platform.c',
+platform = static_library('abovo-platform', 'src/platform.c',
   dependencies: [gtk] + platform_deps)
 
-executable('fromscratch',
+executable('abovo',
   ['src/main.vala', 'src/editor.vala', 'src/editor-search.vala', 'src/autosave.vala',
    'src/folding-view.vala', 'src/window-placement.vala', 'src/platform.vala',
    navigation, line_editing, note_store, resources],
@@ -59,10 +59,10 @@ test('note-store', note_store_test,
   args: [meson.current_source_dir() / '../shared/fixtures/data',
          meson.current_source_dir() / '../shared/fixtures/cases.json'])
 
-app_id = 'eco.schmidt.FromScratch'
+app_id = 'eco.schmidt.Abovo'
 data_dir = get_option('datadir')
 install_data('data' / (app_id + '.desktop'), install_dir: data_dir / 'applications')
 install_data('data' / (app_id + '.metainfo.xml'), install_dir: data_dir / 'metainfo')
 install_data('../resources/icon.svg', rename: app_id + '.svg',
   install_dir: data_dir / 'icons/hicolor/scalable/apps')
-install_data('../LICENSE', '../shared/fonts/OFL.txt', install_dir: data_dir / 'licenses/fromscratch')
+install_data('../LICENSE', '../shared/fonts/OFL.txt', install_dir: data_dir / 'licenses/abovo')

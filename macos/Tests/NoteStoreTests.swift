@@ -79,6 +79,53 @@ final class NoteStoreTests: XCTestCase {
       try Data(contentsOf: fixture.appendingPathComponent("lightTheme")))
   }
 
+  func testImportCopiesAFromScratchProfileOnce() throws {
+    let files = FileManager.default
+    let root = files.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+    let source = root.appendingPathComponent("source")
+    let target = root.appendingPathComponent("target")
+    defer { try? files.removeItem(at: root) }
+    let fixture = try XCTUnwrap(Bundle(for: Self.self).resourceURL).appendingPathComponent("data/v1.6.0-dark")
+    try files.createDirectory(at: root, withIntermediateDirectories: true)
+    try files.copyItem(at: fixture, to: source)
+    try Data(#"{"version":"1.6.1"}"#.utf8).write(to: source.appendingPathComponent("hideUpdateMessage"))
+    try Data("x".utf8).write(to: source.appendingPathComponent("unknown"))
+    try files.createDirectory(at: source.appendingPathComponent("dev"), withIntermediateDirectories: false)
+    try Data("dev".utf8).write(to: source.appendingPathComponent("dev/content.txt"))
+    // A setting chosen in Abovo before the import wins over the imported one.
+    try files.createDirectory(at: target, withIntermediateDirectories: false)
+    try Data("2".utf8).write(to: target.appendingPathComponent("fontSize"))
+
+    let store = try NoteStore(directory: target)
+    store.importProfile(from: source)
+    for name in ["content.txt", "folds", "lightTheme", "theme", "windowstate"] {
+      XCTAssertEqual(
+        try Data(contentsOf: target.appendingPathComponent(name)),
+        try Data(contentsOf: fixture.appendingPathComponent(name)), name)
+    }
+    XCTAssertEqual(try Data(contentsOf: target.appendingPathComponent("fontSize")), Data("2".utf8))
+    for name in ["hideUpdateMessage", "unknown", "dev", "content.txt.tmp"] {
+      XCTAssertFalse(files.fileExists(atPath: target.appendingPathComponent(name).path), name)
+    }
+    XCTAssertFalse(files.fileExists(atPath: source.appendingPathComponent(".lock").path))
+
+    // An existing note is never replaced.
+    try store.save("mine")
+    try Data("theirs".utf8).write(to: source.appendingPathComponent("content.txt"))
+    store.importProfile(from: source)
+    XCTAssertEqual(try store.load(), "mine")
+    XCTAssertEqual(try Data(contentsOf: source.appendingPathComponent("content.txt")), Data("theirs".utf8))
+
+    // Settings alone are not a profile, and a missing source is fine.
+    try files.removeItem(at: source.appendingPathComponent("content.txt"))
+    let empty = root.appendingPathComponent("empty")
+    let fresh = try NoteStore(directory: empty)
+    fresh.importProfile(from: source)
+    fresh.importProfile(from: source.appendingPathComponent("missing"))
+    XCTAssertNil(try fresh.load())
+    XCTAssertFalse(files.fileExists(atPath: empty.appendingPathComponent("theme").path))
+  }
+
   func testMissingAndEmptyNoteAreDistinct() throws {
     let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
     defer { try? FileManager.default.removeItem(at: directory) }

@@ -1,12 +1,12 @@
 {
   "sourceLanguage": "en",
   "strings": {
-    "About FromScratch": {
+    "About Abovo": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Über FromScratch"
+            "value": "Über Abovo"
           }
         }
       }
@@ -121,32 +121,32 @@
         }
       }
     },
-    "Could not open FromScratch": {
+    "Could not open Abovo": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "FromScratch konnte nicht geöffnet werden"
+            "value": "Abovo konnte nicht geöffnet werden"
           }
         }
       }
     },
-    "Could not open FromScratch. %@": {
+    "Could not open Abovo. %@": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "FromScratch konnte nicht geöffnet werden. %@"
+            "value": "Abovo konnte nicht geöffnet werden. %@"
           }
         }
       }
     },
-    "Could not save your changes. FromScratch will retry after the next edit.": {
+    "Could not save your changes. Abovo will retry after the next edit.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Änderungen konnten nicht gespeichert werden. FromScratch versucht es nach der nächsten Bearbeitung erneut."
+            "value": "Änderungen konnten nicht gespeichert werden. Abovo versucht es nach der nächsten Bearbeitung erneut."
           }
         }
       }
@@ -391,22 +391,22 @@
         }
       }
     },
-    "FromScratch is already running for %@.": {
+    "Abovo is already running for %@.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Für %@ läuft FromScratch bereits."
+            "value": "Für %@ läuft Abovo bereits."
           }
         }
       }
     },
-    "FromScratch is up to date.": {
+    "Abovo is up to date.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "FromScratch ist auf dem neuesten Stand."
+            "value": "Abovo ist auf dem neuesten Stand."
           }
         }
       }
@@ -471,12 +471,12 @@
         }
       }
     },
-    "Hide FromScratch": {
+    "Hide Abovo": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "FromScratch ausblenden"
+            "value": "Abovo ausblenden"
           }
         }
       }
@@ -611,12 +611,12 @@
         }
       }
     },
-    "Quit FromScratch": {
+    "Quit Abovo": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "FromScratch beenden"
+            "value": "Abovo beenden"
           }
         }
       }
@@ -831,12 +831,12 @@
         }
       }
     },
-    "Usage: fromscratch [OPTION]\n  --portable [DIRECTORY]  Save in DIRECTORY (default: ./userdata).\n  -h, --help              Show this help.\n  --version               Show the version.": {
+    "Usage: abovo [OPTION]\n  --portable [DIRECTORY]  Save in DIRECTORY (default: ./userdata).\n  -h, --help              Show this help.\n  --version               Show the version.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aufruf von fromscratch [OPTION]\n  --portable [ORDNER]  Im ORDNER speichern (Standard ./userdata).\n  -h, --help           Diese Hilfe anzeigen.\n  --version            Die Version anzeigen."
+            "value": "Aufruf von abovo [OPTION]\n  --portable [ORDNER]  Im ORDNER speichern (Standard ./userdata).\n  -h, --help           Diese Hilfe anzeigen.\n  --version            Die Version anzeigen."
           }
         }
       }

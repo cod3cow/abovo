@@ -1,10 +1,10 @@
 import AppKit
 
 enum EditorPalette {
-  static let background = color("FromScratchBackground", light: 0xfbfbfb, dark: 0x1e1e1e)
-  static let text = color("FromScratchText", light: 0x2b2b2b, dark: 0xd6d6d6)
-  static let strongText = color("FromScratchStrongText", light: 0x000000, dark: 0xf2f2f2)
-  static let marker = color("FromScratchFoldMarker", light: 0x565656, dark: 0xbdbdbd)
+  static let background = color("AbovoBackground", light: 0xfbfbfb, dark: 0x1e1e1e)
+  static let text = color("AbovoText", light: 0x2b2b2b, dark: 0xd6d6d6)
+  static let strongText = color("AbovoStrongText", light: 0x000000, dark: 0xf2f2f2)
+  static let marker = color("AbovoFoldMarker", light: 0x565656, dark: 0xbdbdbd)
 
   static var increaseContrast: Bool { NSWorkspace.shared.accessibilityDisplayShouldIncreaseContrast }
 

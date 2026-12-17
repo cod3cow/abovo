@@ -141,7 +141,7 @@ class Autosave : Object {
     dirty = false;
     folds_dirty = false;
     writing = true;
-    new Thread<void*> ("fromscratch-save", () => {
+    new Thread<void*> ("abovo-save", () => {
       string? error_message = null;
       try {
         if (snapshot != null)

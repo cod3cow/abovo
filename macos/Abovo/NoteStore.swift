@@ -60,6 +60,27 @@ final class NoteStore {
     try write(Data(text.utf8), to: content)
   }
 
+  /// Copies a FromScratch profile into this one while it has no note (SPEC 1.5).
+  func importProfile(from source: URL) {
+    let files = FileManager.default
+    func isRegularFile(_ url: URL) -> Bool {
+      (try? url.resolvingSymlinksInPath().resourceValues(forKeys: [.isRegularFileKey]))?.isRegularFile == true
+    }
+    guard !files.fileExists(atPath: content.path),
+      isRegularFile(source.appendingPathComponent("content.txt"))
+    else { return }
+    for name in ["folds", "fontSize", "windowstate", "theme", "lightTheme", "content.txt"] {
+      let from = source.appendingPathComponent(name)
+      let to = directory.appendingPathComponent(name)
+      guard isRegularFile(from), !files.fileExists(atPath: to.path) else { continue }
+      do {
+        try write(Data(contentsOf: from), to: to)
+      } catch {
+        fputs("Could not import \(name): \(error.localizedDescription)\n", stderr)
+      }
+    }
+  }
+
   func loadFolds() -> [FoldPosition] {
     guard let saved = readSetting("folds", as: SavedFolds.self) else { return [] }
     return saved.folds.compactMap {

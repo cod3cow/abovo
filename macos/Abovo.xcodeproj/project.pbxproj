@@ -55,8 +55,8 @@
 		000000000000000000000055 /* en */ = {isa = PBXFileReference; lastKnownFileType = text; name = en; path = ../shared/en.lproj/welcome.txt; sourceTree = "<group>"; };
 		000000000000000000000056 /* de */ = {isa = PBXFileReference; lastKnownFileType = text; name = de; path = ../shared/de.lproj/welcome.txt; sourceTree = "<group>"; };
 		000000000000000000000007 /* data */ = {isa = PBXFileReference; lastKnownFileType = folder; name = data; path = ../shared/fixtures/data; sourceTree = "<group>"; };
-		000000000000000000000008 /* FromScratch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = FromScratch.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		000000000000000000000009 /* FromScratchTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = FromScratchTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		000000000000000000000008 /* Abovo.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Abovo.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		000000000000000000000009 /* AbovoTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = AbovoTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		00000000000000000000002C /* FoldDocument.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = FoldDocument.swift; path = FoldDocument.swift; sourceTree = "<group>"; };
 		00000000000000000000002F /* FoldingTextView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = FoldingTextView.swift; path = FoldingTextView.swift; sourceTree = "<group>"; };
 		000000000000000000000032 /* FoldingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = FoldingTests.swift; path = FoldingTests.swift; sourceTree = "<group>"; };
@@ -129,7 +129,7 @@
 				000000000000000000000053 /* Localizable.xcstrings */,
 				000000000000000000000057 /* Info.plist */,
 			);
-			path = FromScratch;
+			path = Abovo;
 			sourceTree = "<group>";
 		};
 		000000000000000000000013 /* Test Sources */ = {
@@ -145,8 +145,8 @@
 		000000000000000000000014 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				000000000000000000000008 /* FromScratch.app */,
-				000000000000000000000009 /* FromScratchTests.xctest */,
+				000000000000000000000008 /* Abovo.app */,
+				000000000000000000000009 /* AbovoTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -154,7 +154,7 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		000000000000000000000025 /* FromScratch */ = {
+		000000000000000000000025 /* Abovo */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 000000000000000000000021 /* App Configuration List */;
 			buildPhases = (
@@ -164,12 +164,12 @@
 			);
 			buildRules = ();
 			dependencies = ();
-			name = FromScratch;
-			productName = FromScratch;
-			productReference = 000000000000000000000008 /* FromScratch.app */;
+			name = Abovo;
+			productName = Abovo;
+			productReference = 000000000000000000000008 /* Abovo.app */;
 			productType = "com.apple.product-type.application";
 		};
-		000000000000000000000026 /* FromScratchTests */ = {
+		000000000000000000000026 /* AbovoTests */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 000000000000000000000024 /* Tests Configuration List */;
 			buildPhases = (
@@ -179,9 +179,9 @@
 			);
 			buildRules = ();
 			dependencies = ();
-			name = FromScratchTests;
-			productName = FromScratchTests;
-			productReference = 000000000000000000000009 /* FromScratchTests.xctest */;
+			name = AbovoTests;
+			productName = AbovoTests;
+			productReference = 000000000000000000000009 /* AbovoTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
 /* End PBXNativeTarget section */
@@ -199,8 +199,8 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				000000000000000000000025 /* FromScratch */,
-				000000000000000000000026 /* FromScratchTests */,
+				000000000000000000000025 /* Abovo */,
+				000000000000000000000026 /* AbovoTests */,
 			);
 		};
 /* End PBXProject section */
@@ -318,12 +318,12 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_IDENTITY = "-";
-				CURRENT_PROJECT_VERSION = 2.0.0;
+				CURRENT_PROJECT_VERSION = 2.1.0;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = FromScratch/Info.plist;
+				INFOPLIST_FILE = Abovo/Info.plist;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
-				MARKETING_VERSION = 2.0.0;
-				PRODUCT_BUNDLE_IDENTIFIER = eco.schmidt.FromScratch;
+				MARKETING_VERSION = 2.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = eco.schmidt.Abovo;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 			};
@@ -333,12 +333,12 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_IDENTITY = "-";
-				CURRENT_PROJECT_VERSION = 2.0.0;
+				CURRENT_PROJECT_VERSION = 2.1.0;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = FromScratch/Info.plist;
+				INFOPLIST_FILE = Abovo/Info.plist;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
-				MARKETING_VERSION = 2.0.0;
-				PRODUCT_BUNDLE_IDENTIFIER = eco.schmidt.FromScratch;
+				MARKETING_VERSION = 2.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = eco.schmidt.Abovo;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 			};
@@ -349,7 +349,7 @@
 			buildSettings = {
 				CODE_SIGN_IDENTITY = "-";
 				GENERATE_INFOPLIST_FILE = YES;
-				PRODUCT_BUNDLE_IDENTIFIER = eco.schmidt.FromScratchTests;
+				PRODUCT_BUNDLE_IDENTIFIER = eco.schmidt.AbovoTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 			};
 			name = Debug;
@@ -359,7 +359,7 @@
 			buildSettings = {
 				CODE_SIGN_IDENTITY = "-";
 				GENERATE_INFOPLIST_FILE = YES;
-				PRODUCT_BUNDLE_IDENTIFIER = eco.schmidt.FromScratchTests;
+				PRODUCT_BUNDLE_IDENTIFIER = eco.schmidt.AbovoTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 			};
 			name = Release;

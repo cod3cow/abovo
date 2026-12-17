@@ -16,9 +16,9 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Build and test AppKit app
-        run: xcodebuild -project macos/FromScratch.xcodeproj -scheme FromScratch -derivedDataPath macos/build -parallel-testing-enabled NO test
+        run: xcodebuild -project macos/Abovo.xcodeproj -scheme Abovo -derivedDataPath macos/build -parallel-testing-enabled NO test
       - name: Start app with a portable profile
-        run: swift macos/Tests/portable-smoke.swift macos/build/Build/Products/Debug/FromScratch.app/Contents/MacOS/FromScratch
+        run: swift macos/Tests/portable-smoke.swift macos/build/Build/Products/Debug/Abovo.app/Contents/MacOS/Abovo
 
   linux:
     uses: ./.github/workflows/flatpak.yml

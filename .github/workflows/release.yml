@@ -19,18 +19,18 @@ jobs:
     steps:
       - uses: actions/download-artifact@v8
         with:
-          name: FromScratch-x86_64-Flatpak
+          name: Abovo-x86_64-Flatpak
           path: artifacts
       - name: Create draft from the tested Flatpak
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           version=${GITHUB_REF_NAME#v}
-          bundle="artifacts/FromScratch-$version-x86_64.flatpak"
+          bundle="artifacts/Abovo-$version-x86_64.flatpak"
           if [[ ! -s "$bundle" ]]; then
             echo "::error::The Flatpak version must match the tag $GITHUB_REF_NAME."
             exit 1
           fi
           notes='The DMG and ZIP are for Apple Silicon Macs running macOS 13 or newer. The Flatpak is for x86_64 Linux.'
           gh release create "$GITHUB_REF_NAME" "$bundle" --repo "$GITHUB_REPOSITORY" \
-            --verify-tag --draft --title "FromScratch $version" --notes "$notes" --generate-notes
+            --verify-tag --draft --title "Abovo $version" --notes "$notes" --generate-notes

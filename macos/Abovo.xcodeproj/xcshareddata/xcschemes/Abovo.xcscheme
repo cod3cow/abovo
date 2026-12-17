@@ -4,11 +4,11 @@
     <BuildActionEntries>
       <BuildActionEntry buildForTesting="YES" buildForRunning="YES" buildForProfiling="YES" buildForArchiving="YES" buildForAnalyzing="YES">
         <BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="000000000000000000000025"
-            BuildableName="FromScratch.app" BlueprintName="FromScratch" ReferencedContainer="container:FromScratch.xcodeproj"/>
+            BuildableName="Abovo.app" BlueprintName="Abovo" ReferencedContainer="container:Abovo.xcodeproj"/>
       </BuildActionEntry>
       <BuildActionEntry buildForTesting="YES" buildForRunning="NO" buildForProfiling="NO" buildForArchiving="NO" buildForAnalyzing="YES">
         <BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="000000000000000000000026"
-            BuildableName="FromScratchTests.xctest" BlueprintName="FromScratchTests" ReferencedContainer="container:FromScratch.xcodeproj"/>
+            BuildableName="AbovoTests.xctest" BlueprintName="AbovoTests" ReferencedContainer="container:Abovo.xcodeproj"/>
       </BuildActionEntry>
     </BuildActionEntries>
   </BuildAction>
@@ -17,7 +17,7 @@
     <Testables>
       <TestableReference skipped="NO">
         <BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="000000000000000000000026"
-            BuildableName="FromScratchTests.xctest" BlueprintName="FromScratchTests" ReferencedContainer="container:FromScratch.xcodeproj"/>
+            BuildableName="AbovoTests.xctest" BlueprintName="AbovoTests" ReferencedContainer="container:Abovo.xcodeproj"/>
       </TestableReference>
     </Testables>
   </TestAction>
@@ -25,13 +25,13 @@
       selectedLauncherIdentifier="Xcode.DebuggerFoundation.Launcher.LLDB">
     <BuildableProductRunnable runnableDebuggingMode="0">
       <BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="000000000000000000000025"
-            BuildableName="FromScratch.app" BlueprintName="FromScratch" ReferencedContainer="container:FromScratch.xcodeproj"/>
+            BuildableName="Abovo.app" BlueprintName="Abovo" ReferencedContainer="container:Abovo.xcodeproj"/>
     </BuildableProductRunnable>
   </LaunchAction>
   <ProfileAction buildConfiguration="Release">
     <BuildableProductRunnable runnableDebuggingMode="0">
       <BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="000000000000000000000025"
-            BuildableName="FromScratch.app" BlueprintName="FromScratch" ReferencedContainer="container:FromScratch.xcodeproj"/>
+            BuildableName="Abovo.app" BlueprintName="Abovo" ReferencedContainer="container:Abovo.xcodeproj"/>
     </BuildableProductRunnable>
   </ProfileAction>
   <AnalyzeAction buildConfiguration="Debug"/>

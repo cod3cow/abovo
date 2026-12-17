@@ -1,11 +1,21 @@
 import AppKit
 
 let help = String(localized: """
-Usage: fromscratch [OPTION]
+Usage: abovo [OPTION]
   --portable [DIRECTORY]  Save in DIRECTORY (default: ./userdata).
   -h, --help              Show this help.
   --version               Show the version.
 """)
+
+/// The FromScratch profile that a release build imports into its default directory (SPEC 1.5).
+func importDirectory(for arguments: [String]) -> URL? {
+  #if DEBUG
+  return nil
+  #else
+  guard arguments.isEmpty else { return nil }
+  return FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent(".fromscratch", isDirectory: true)
+  #endif
+}
 
 func dataDirectory(for arguments: [String]) throws -> URL? {
   if arguments.contains("-h") || arguments.contains("--help") {
@@ -13,7 +23,7 @@ func dataDirectory(for arguments: [String]) throws -> URL? {
     return nil
   }
   if arguments.contains("--version") {
-    print("FromScratch \(Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "")")
+    print("Abovo \(Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "")")
     return nil
   }
   if let option = arguments.first {
@@ -28,7 +38,7 @@ func dataDirectory(for arguments: [String]) throws -> URL? {
     throw LaunchError.invalidArguments
   }
 
-  let folder = FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent(".fromscratch", isDirectory: true)
+  let folder = FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent(".abovo", isDirectory: true)
   #if DEBUG
   return folder.appendingPathComponent("dev", isDirectory: true)
   #else
@@ -61,9 +71,13 @@ func run() throws {
     {
       running.activate()
     }
-    let message = String(localized: "FromScratch is already running for \(directory.path).")
+    let message = String(localized: "Abovo is already running for \(directory.path).")
     fputs(message + "\n", stderr)
     return
+  }
+
+  if let source = importDirectory(for: arguments) {
+    store.importProfile(from: source)
   }
 
   let initialNote: String
@@ -87,7 +101,7 @@ func run() throws {
 do {
   try run()
 } catch {
-  let message = String(localized: "Could not open FromScratch. \(error.localizedDescription)")
+  let message = String(localized: "Could not open Abovo. \(error.localizedDescription)")
   fputs("\(message)\n", stderr)
   if (error as? LaunchError) != .invalidArguments {
     let application = NSApplication.shared
@@ -98,7 +112,7 @@ do {
       application.activate(ignoringOtherApps: true)
     }
     let alert = NSAlert()
-    alert.messageText = String(localized: "Could not open FromScratch")
+    alert.messageText = String(localized: "Could not open Abovo")
     alert.informativeText = error.localizedDescription
     alert.alertStyle = .critical
     alert.runModal()

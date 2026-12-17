@@ -13,7 +13,7 @@ fi
 adhoc=false
 identity=${CSC_NAME:-Alexander Schmidt (46G968G89X)}
 identity="Developer ID Application: ${identity#Developer ID Application: }"
-notary_profile=${APPLE_KEYCHAIN_PROFILE:-fromscratch}
+notary_profile=${APPLE_KEYCHAIN_PROFILE:-abovo}
 if [[ $# -eq 1 ]]; then
   adhoc=true
 elif ! security find-identity -v -p codesigning | grep -Fq "\"$identity\""; then
@@ -22,7 +22,7 @@ elif ! security find-identity -v -p codesigning | grep -Fq "\"$identity\""; then
 fi
 
 cd "$(dirname "$0")/.."
-release_dir=${FROMSCRATCH_RELEASE_DIR:-release/native}
+release_dir=${ABOVO_RELEASE_DIR:-release/native}
 if $adhoc; then
   release_dir="$release_dir/adhoc"
 fi
@@ -31,13 +31,13 @@ release_dir=$(cd "$release_dir" && pwd)
 work=$(mktemp -d "$release_dir/.macos.XXXXXX")
 trap 'rm -rf "$work"' EXIT
 
-xcodebuild -project macos/FromScratch.xcodeproj -scheme FromScratch -configuration Release \
+xcodebuild -project macos/Abovo.xcodeproj -scheme Abovo -configuration Release \
   -derivedDataPath macos/build CODE_SIGNING_ALLOWED=NO build
 
 image_contents="$work/image"
-app="$image_contents/FromScratch.app"
+app="$image_contents/Abovo.app"
 mkdir "$image_contents"
-ditto macos/build/Build/Products/Release/FromScratch.app "$app"
+ditto macos/build/Build/Products/Release/Abovo.app "$app"
 ln -s /Applications "$image_contents/Applications"
 
 plist="$app/Contents/Info.plist"
@@ -47,9 +47,9 @@ if [[ ! $version =~ ^[0-9]+\.[0-9]+\.[0-9]+$ || $version != "$build_version" ]];
   echo 'The bundle must use the same X.Y.Z version for both version fields.' >&2
   exit 1
 fi
-lipo -verify_arch arm64 "$app/Contents/MacOS/FromScratch"
+lipo -verify_arch arm64 "$app/Contents/MacOS/Abovo"
 
-name="FromScratch-$version-arm64"
+name="Abovo-$version-arm64"
 zip="$work/$name-mac.zip"
 dmg="$work/$name.dmg"
 if $adhoc; then
@@ -65,7 +65,7 @@ else
 fi
 codesign --verify --strict "$app"
 ditto -c -k --sequesterRsrc --keepParent "$app" "$zip"
-hdiutil create -quiet -volname FromScratch -srcfolder "$image_contents" -fs HFS+ -format UDZO "$dmg"
+hdiutil create -quiet -volname Abovo -srcfolder "$image_contents" -fs HFS+ -format UDZO "$dmg"
 
 if ! $adhoc; then
   codesign --timestamp --sign "$identity" "$dmg"

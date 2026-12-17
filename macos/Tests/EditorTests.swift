@@ -11,7 +11,7 @@ final class EditorTests: XCTestCase {
 
     let latest = try XCTUnwrap(release("v2.10.0"))
     XCTAssertGreaterThan(latest.version, try XCTUnwrap(ReleaseVersion("2.9.99")))
-    XCTAssertEqual(latest.page.absoluteString, "https://github.com/cod3cow/fromscratch/releases/tag/v2.10.0")
+    XCTAssertEqual(latest.page.absoluteString, "https://github.com/cod3cow/abovo/releases/tag/v2.10.0")
     XCTAssertEqual(release("2.10.0")?.version, latest.version)
     for tag in ["v2.10", "2..0.1", "v2.10.0-rc.1", "v2.10.0/extra", "v+2.10.0"] {
       XCTAssertNil(release(tag), tag)

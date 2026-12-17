@@ -19,10 +19,10 @@ class Editor : Adw.ApplicationWindow {
   private bool closing;
 
   public Editor (Gtk.Application application, NoteStore store, string initial_note) {
-    Object (application: application, title: "FromScratch");
+    Object (application: application, title: "Abovo");
     set_size_request (300, 200);
     placement = new WindowPlacement (this, store.load_window_state ());
-    add_css_class ("fromscratch-window");
+    add_css_class ("abovo-window");
 
     var toolbar = new Adw.ToolbarView ();
     toolbar.top_bar_style = Adw.ToolbarStyle.FLAT;
@@ -41,7 +41,7 @@ class Editor : Adw.ApplicationWindow {
     text_view.left_margin = 20;
     text_view.right_margin = 20;
     text_view.restore_folds (store.load_folds ());
-    text_view.add_css_class ("fromscratch-note");
+    text_view.add_css_class ("abovo-note");
     style = Adw.StyleManager.get_default ();
     editor_style = new Gtk.CssProvider ();
     Gtk.StyleContext.add_provider_for_display (get_display (), editor_style, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION);
@@ -101,7 +101,7 @@ class Editor : Adw.ApplicationWindow {
     view_menu.append (_ ("Full Screen"), "win.fullscreen");
     view_menu.append (_ ("Keyboard Shortcuts"), "win.shortcuts");
     var application_menu = new GLib.Menu ();
-    application_menu.append (_ ("About FromScratch"), "app.about");
+    application_menu.append (_ ("About Abovo"), "app.about");
     view_menu.append_section (null, application_menu);
     menu = new Gtk.MenuButton () { icon_name = "open-menu-symbolic", menu_model = view_menu };
     menu.update_property (Gtk.AccessibleProperty.LABEL, _ ("View"), -1);
@@ -177,7 +177,7 @@ class Editor : Adw.ApplicationWindow {
 
   private void toggle_shortcuts () {
     if (shortcuts_window == null) {
-      var builder = new Gtk.Builder.from_resource ("/eco/schmidt/FromScratch/shortcuts.ui");
+      var builder = new Gtk.Builder.from_resource ("/eco/schmidt/Abovo/shortcuts.ui");
       var overview = builder.get_object ("keyboard-shortcuts") as Gtk.ShortcutsWindow;
       overview.transient_for = this;
       overview.destroy_with_parent = true;
@@ -242,30 +242,30 @@ class Editor : Adw.ApplicationWindow {
     text_view.set_active_line_color (line);
 
     string css = """
-      @define-color fromscratch_bg %s;
-      @define-color fromscratch_text %s;
-      @define-color fromscratch_strong %s;
-      @define-color fromscratch_marker %s;
-      .fromscratch-window, .fromscratch-window headerbar,
-      .fromscratch-note, .fromscratch-note text {
-        background-color: @fromscratch_bg;
-        color: @fromscratch_text;
+      @define-color abovo_bg %s;
+      @define-color abovo_text %s;
+      @define-color abovo_strong %s;
+      @define-color abovo_marker %s;
+      .abovo-window, .abovo-window headerbar,
+      .abovo-note, .abovo-note text {
+        background-color: @abovo_bg;
+        color: @abovo_text;
       }
-      .fromscratch-window headerbar { box-shadow: none; border-bottom: 0; }
-      .fromscratch-note {
+      .abovo-window headerbar { box-shadow: none; border-bottom: 0; }
+      .abovo-note {
         font-family: 'Fira Code', monospace;
         font-size: %spx;
         line-height: 1.25;
         font-feature-settings: "calt";
         caret-color: @accent_bg_color;
       }
-      .fromscratch-window button.fromscratch-fold { color: @fromscratch_marker; }
-      .fromscratch-window button.fromscratch-fold-widget {
-        background-color: alpha(@fromscratch_text, 0.06);
+      .abovo-window button.abovo-fold { color: @abovo_marker; }
+      .abovo-window button.abovo-fold-widget {
+        background-color: alpha(@abovo_text, 0.06);
       }
-      .fromscratch-window button.fromscratch-fold:hover {
-        color: @fromscratch_strong;
-        background-color: alpha(@fromscratch_text, 0.12);
+      .abovo-window button.abovo-fold:hover {
+        color: @abovo_strong;
+        background-color: alpha(@abovo_text, 0.12);
       }
       """;
     editor_style.load_from_string (css.printf (background, text, strong, marker, (font_scale * 16).to_string ()));
@@ -306,7 +306,7 @@ class Editor : Adw.ApplicationWindow {
     warning.visible = message != null;
     if (message != null) {
       stderr.printf ("Could not save changes: %s\n", message);
-      warning.label = _ ("Could not save your changes. FromScratch will retry after the next edit.");
+      warning.label = _ ("Could not save your changes. Abovo will retry after the next edit.");
       if (first_warning)
         warning.announce (warning.label, Gtk.AccessibleAnnouncementPriority.HIGH);
     }

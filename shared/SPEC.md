@@ -1,11 +1,14 @@
-# FromScratch 2.0 – specification
+# Abovo – specification
 
-FromScratch 2.0 is a native rewrite: **macOS** in Swift/AppKit (`macos/`), **Linux** in Vala with GTK4,
+Abovo continues FromScratch under a new name. Versions up to 2.0.0 were released as FromScratch;
+in this document 1.x, 1.4.3 and 1.6.0 mean those FromScratch versions, and 2.0 means the native
+rewrite that Abovo ships. Abovo is that native rewrite: **macOS** in Swift/AppKit (`macos/`), **Linux** in Vala with GTK4,
 libadwaita and GtkSourceView 5 (`linux/`). Neither uses third-party libraries beyond the platform
 toolkit. This document is the single source of truth for both: behaviour that differs between the
 two is either stated per platform here or is a bug.
 
-The reference implementation is FromScratch 1.6.0 (Electron, `src/` at tag `v1.6.0`). Every item below
+The reference implementation is FromScratch 1.6.0 (Electron, `src/` at tag `v1.6.0` of
+`cod3cow/fromscratch`). Every item below
 was taken from that code. Former open questions are marked **Decided** (see section 10).
 
 Status legend: **keep** (same behaviour), **native** (replaced by the platform's own equivalent),
@@ -14,15 +17,16 @@ Status legend: **keep** (same behaviour), **native** (replaced by the platform's
 ## 1. Data and compatibility
 
 Data compatibility is a hard requirement: 2.0 must read data written by 1.4.3–1.6.x, and 1.6.x must
-still be able to read what 2.0 writes (users may switch back).
+still be able to read what 2.0 writes (users may switch back). The format stays compatible in both
+directions. Abovo uses its own directory and imports FromScratch data once (1.5).
 
 ### 1.1 Location
 
-- Default: `~/.fromscratch/` on both platforms (also for Flatpak; needs
-  `--filesystem=~/.fromscratch:create`, see 9.2).
+- Default: `~/.abovo/` on both platforms (also for Flatpak; needs
+  `--filesystem=~/.abovo:create`, see 9.2). **Changed:** FromScratch used `~/.fromscratch/`.
 - `--portable [DIR]`: data in `DIR`, or `./userdata` relative to the current working directory when
   `DIR` is omitted. **keep**
-- Development builds use `~/.fromscratch/dev/`. **keep**
+- Development builds use `~/.abovo/dev/`. **keep**
 - Create the directory (recursively) on start.
 
 ### 1.2 Files
@@ -66,15 +70,35 @@ still be able to read what 2.0 writes (users may switch back).
 
 - One instance per data directory. Starting a second instance for the same directory focuses the
   existing window and exits. Portable instances and dev builds run next to the installed app.
-- Implementation: an advisory lock (`flock`) on `~/.fromscratch/.lock` (or `<portable dir>/.lock`),
+- Implementation: an advisory lock (`flock`) on `~/.abovo/.lock` (or `<portable dir>/.lock`),
   plus a way to bring the running instance forward:
   - macOS: `NSRunningApplication` for the default location (LaunchServices already keeps one
     instance per bundle); for portable mode, the lock alone (second instance just exits with a
     message).
-  - Linux: `GtkApplication` with application id `eco.schmidt.FromScratch` gives single instance and
+  - Linux: `GtkApplication` with application id `eco.schmidt.Abovo` gives single instance and
     "activate the existing window" via D-Bus. Portable/dev instances use `G_APPLICATION_NON_UNIQUE`
     plus the lock.
 - The `.lock` file is new in the data directory; 1.x ignores it.
+
+### 1.5 Import from FromScratch
+
+**new.** Abovo and FromScratch keep separate data, so that both can be installed side by side.
+
+- Applies only to the default directory of a release build. Portable profiles and development
+  builds never import.
+- After taking the lock (1.4) and before loading: if `~/.abovo/content.txt` does not exist and
+  `~/.fromscratch/content.txt` is a regular file, copy from `~/.fromscratch/` to `~/.abovo/`.
+- Copy the settings `folds`, `fontSize`, `windowstate`, `theme` and `lightTheme` first, each only
+  when it is a regular file in the source and does not exist in the target. Copy `content.txt` last.
+  `hideUpdateMessage` is not copied; it refers to FromScratch releases.
+- Every file is written atomically as in 1.3 and copied byte for byte. An interrupted import leaves
+  no `content.txt` and is repeated on the next start.
+- A setting that cannot be copied is logged and skipped. If `content.txt` cannot be copied, log it
+  and start with the welcome text (6.1).
+- Never write to, lock or delete anything in `~/.fromscratch/`. Subdirectories (`dev`, `portable`)
+  and unknown files are not copied.
+- The condition is the missing `content.txt`, not a missing directory: Flatpak creates `~/.abovo/`
+  before the first start, and a profile that was opened but never edited has no `content.txt` (1.3).
 
 ## 2. Command line
 
@@ -89,7 +113,7 @@ still be able to read what 2.0 writes (users may switch back).
   purpose). **keep**
 - Default size 550 × 450, minimum 300 × 200. Restore size, position and maximized state from
   `windowstate`; save on resize/move (debounced 250 ms) and on close. Fullscreen is not saved.
-- Window title: "FromScratch".
+- Window title: "Abovo".
 - No drag and drop of files into the window (1.6.0 blocked it). **Decided:** dropped text
   is inserted like a paste, dropped files are ignored – that is what native text views do by default.
 - Spell checking, autocorrect, smart quotes, smart dashes, text replacement: **off** (it is a code-ish
@@ -116,8 +140,8 @@ still be able to read what 2.0 writes (users may switch back).
   title-less `AdwHeaderBar` that blends into the editor (like GNOME Text Editor) with the main menu
   (6.4) as a `GtkMenuButton`; 1.6.0 had a classic frame plus a hidden menu bar shown with Alt.
 - Opaque background in the view colour (no blur on Linux).
-- App ID (including Wayland) and desktop file: `eco.schmidt.FromScratch` (reverse DNS, required by
-  Flatpak). The desktop entry's `StartupWMClass=fromscratch` matches the real X11 window class.
+- App ID (including Wayland) and desktop file: `eco.schmidt.Abovo` (reverse DNS, required by
+  Flatpak). The desktop entry's `StartupWMClass=abovo` matches the real X11 window class.
 
 ## 4. Appearance
 
@@ -310,14 +334,14 @@ as a sheet (F1 needs Fn on most Mac keyboards).
 Verbatim from 1.6.0 (`\t` = tab):
 
 ```
-|> Welcome to FromScratch.
+|> Welcome to Abovo.
 
 
 This app saves everything you type automatically, there's no need to save manually.
 
 You can type neat arrows like these: ->, -->, ->> and =>, courtesy of the font "Fira Code".
 
-	FromScratch also does automatic indenting
+	Abovo also does automatic indenting
 	and more. So delete this text & let's go!
 ```
 
@@ -330,7 +354,7 @@ start, so translating it is cheap. **new**
 
 ### 6.3 Update check (macOS only)
 
-- 5 s after start, `GET https://api.github.com/repos/cod3cow/fromscratch/releases/latest`
+- 5 s after start, `GET https://api.github.com/repos/cod3cow/abovo/releases/latest`
   (`Accept: application/vnd.github+json`). Ignore errors and non-200 silently. Tag `vX.Y.Z` (or
   `X.Y.Z`); if newer than the running version and not equal to `hideUpdateMessage.version`, show a
   banner at the top: "There's an update available! Get version X.Y.Z" with a close (×) button.
@@ -341,7 +365,7 @@ start, so translating it is cheap. **new**
 
 ### 6.4 Menus
 
-macOS (menu bar): FromScratch (About, Website, Support, Check for updates, Hide/Show, Quit) · Edit
+macOS (menu bar): Abovo (About, Website, Support, Check for updates, Hide/Show, Quit) · Edit
 (Undo, Redo, Cut, Copy, Paste, Select All, Find submenu) · View (Toggle light/dark, Appearance ▸,
 Increase/Decrease/Reset font size, Fold all / Unfold all, Enter Full Screen) · Window · Help
 (Keyboard Shortcuts). "About" shows the standard About panel (1.6.0 opened the website).
@@ -349,7 +373,7 @@ Increase/Decrease/Reset font size, Fold all / Unfold all, Enter Full Screen) · 
 Linux (header bar menu): Appearance (as a style switcher like GNOME Text Editor), font size −/reset/+,
 Keyboard Shortcuts, About (`AdwAboutDialog` with website, issue tracker, credits to Kilian Valkhof).
 
-Links: website `https://github.com/cod3cow/fromscratch`, support `…/issues`, releases
+Links: website `https://github.com/cod3cow/abovo`, support `…/issues`, releases
 `…/releases/latest`.
 
 ### 6.5 Shortcut overview
@@ -384,20 +408,20 @@ Measured on the release build, compared with 1.6.0 (258 MB installed, ~420 MB RA
 
 - Xcode project in `macos/`, Swift, AppKit, no Swift packages. Builds with `xcodebuild` from the
   command line.
-- Bundle id `eco.schmidt.FromScratch`, Developer ID signing (team `46G968G89X`), hardened runtime
-  (no JIT entitlement needed any more), notarization via the `fromscratch` notarytool keychain
+- Bundle id `eco.schmidt.Abovo`, Developer ID signing (team `46G968G89X`), hardened runtime
+  (no JIT entitlement needed any more), notarization via the `abovo` notarytool keychain
   profile.
 - Distribution: notarized ZIP and DMG (DMG via `hdiutil` while it works, `diskutil image` later;
   see the deprecation note in AGENTS.md). **Decided:** ZIP + DMG as now.
-- 1.6.0 has `CFBundleVersion` = `CFBundleShortVersionString` = `1.6.0`; 2.0 keeps that scheme
-  (`2.0.0`), so macOS treats it as a newer version of the same app.
+- `CFBundleVersion` = `CFBundleShortVersionString`, as in 1.6.0. The bundle id differs from
+  FromScratch's, so macOS treats Abovo as a separate app that can be installed next to it.
 
 ### 9.2 Linux
 
 - Meson project in `linux/`, Vala, dependencies: GTK ≥ 4.14, libadwaita ≥ 1.6, GtkSourceView 5.
-- Flatpak manifest (GNOME runtime), app id `eco.schmidt.FromScratch`; permissions: Wayland/X11
-  fallback, `--filesystem=~/.fromscratch:create`, network (update check is off on Linux, so
-  **Decided:** no network permission at all). AppStream metainfo, desktop file, icon.
+- Flatpak manifest (GNOME runtime), app id `eco.schmidt.Abovo`; permissions: Wayland/X11
+  fallback, `--filesystem=~/.abovo:create`, `--filesystem=~/.fromscratch:ro` for the import (1.5),
+  network (update check is off on Linux, so **Decided:** no network permission at all). AppStream metainfo, desktop file, icon.
 - additionally a `.deb` built natively on Debian/Ubuntu (needs distro packages new
   enough: Debian 13, Ubuntu 24.10+). **Decided:** Flatpak first, deb later if asked for. AppImage is
   dropped (poor fit for GTK4/libadwaita).
@@ -422,7 +446,8 @@ shared/           SPEC.md, fixtures/, Fira Code, welcome text
 resources/        App icons
 ```
 
-The `v1.6.0` tag contains the Electron sources and release tooling for maintaining 1.x.
+The `v1.6.0` tag of `cod3cow/fromscratch` contains the Electron sources and release tooling for
+maintaining 1.x.
 
 ## 10. Decisions (all proposals approved 2026-12-15)
 

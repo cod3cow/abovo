@@ -62,8 +62,8 @@ class FoldingView : GtkSource.View {
 
     var css = new Gtk.CssProvider ();
     css.load_from_string ("""
-      .fromscratch-fold { min-width: 18px; min-height: 16px; padding: 0; border: none; box-shadow: none; }
-      .fromscratch-fold-widget { background-color: alpha(currentColor, 0.06); border-radius: 4px; }
+      .abovo-fold { min-width: 18px; min-height: 16px; padding: 0; border: none; box-shadow: none; }
+      .abovo-fold-widget { background-color: alpha(currentColor, 0.06); border-radius: 4px; }
     """);
     Gtk.StyleContext.add_provider_for_display (get_display (), css, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION);
   }
@@ -469,9 +469,9 @@ class FoldingView : GtkSource.View {
       focusable = false, halign = Gtk.Align.START, valign = Gtk.Align.START
     };
     button.add_css_class ("flat");
-    button.add_css_class ("fromscratch-fold");
+    button.add_css_class ("abovo-fold");
     if (label == "…")
-      button.add_css_class ("fromscratch-fold-widget");
+      button.add_css_class ("abovo-fold-widget");
     button.update_property (Gtk.AccessibleProperty.LABEL, closed ? _ ("Unfold block") : _ ("Fold block"), -1);
     button.clicked.connect (() => {
       int target = line;

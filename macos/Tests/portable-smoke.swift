@@ -16,7 +16,7 @@ func waitFor(_ check: () -> Bool) -> Bool {
 }
 
 func smokeTest(executable: String) throws {
-  let directory = FileManager.default.temporaryDirectory.appendingPathComponent("fromscratch-smoke-\(UUID())")
+  let directory = FileManager.default.temporaryDirectory.appendingPathComponent("abovo-smoke-\(UUID())")
   let app = Process()
   app.executableURL = URL(fileURLWithPath: executable)
   app.arguments = ["--portable", directory.path]

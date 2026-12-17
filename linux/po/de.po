@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: FromScratch 2.0.0\n"
+"Project-Id-Version: Abovo 2.1.0\n"
 "PO-Revision-Date: 2026-12-16 15:51+0100\n"
-"Last-Translator: FromScratch contributors\n"
+"Last-Translator: Abovo contributors\n"
 "Language-Team: German\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
@@ -208,8 +208,8 @@ msgid "Full Screen"
 msgstr "Vollbild"
 
 #: src/editor.vala:104
-msgid "About FromScratch"
-msgstr "Über FromScratch"
+msgid "About Abovo"
+msgstr "Über Abovo"
 
 #: src/editor.vala:107
 msgid "View"
@@ -221,8 +221,8 @@ msgstr "Schon gespeichert! ;)"
 
 #: src/editor.vala:309
 msgid ""
-"Could not save your changes. FromScratch will retry after the next edit."
-msgstr "Änderungen konnten nicht gespeichert werden. FromScratch versucht es nach der nächsten Bearbeitung erneut."
+"Could not save your changes. Abovo will retry after the next edit."
+msgstr "Änderungen konnten nicht gespeichert werden. Abovo versucht es nach der nächsten Bearbeitung erneut."
 
 #: src/editor.vala:327
 msgid "Line, line:column, offset or %"
@@ -247,12 +247,12 @@ msgstr "welcome.de.txt"
 
 #: src/main.vala:74
 #, c-format
-msgid "FromScratch is already running for %s.\n"
-msgstr "Für %s läuft FromScratch bereits.\n"
+msgid "Abovo is already running for %s.\n"
+msgstr "Für %s läuft Abovo bereits.\n"
 
 #: src/main.vala:79
-msgid "Could not open FromScratch"
-msgstr "FromScratch konnte nicht geöffnet werden"
+msgid "Could not open Abovo"
+msgstr "Abovo konnte nicht geöffnet werden"
 
 #: src/main.vala:80
 msgid "Close"
@@ -260,11 +260,11 @@ msgstr "Schliessen"
 
 #: src/main.vala:96
 msgid ""
-"Usage: fromscratch [OPTION]\n"
+"Usage: abovo [OPTION]\n"
 "  --portable [DIRECTORY]  Save in DIRECTORY (default: ./userdata).\n"
 "  -h, --help              Show this help.\n"
 "  --version               Show the version.\n"
-msgstr "Aufruf von fromscratch [OPTION]\n  --portable [ORDNER]  Im ORDNER speichern (Standard ./userdata).\n  -h, --help           Diese Hilfe anzeigen.\n  --version            Die Version anzeigen.\n"
+msgstr "Aufruf von abovo [OPTION]\n  --portable [ORDNER]  Im ORDNER speichern (Standard ./userdata).\n  -h, --help           Diese Hilfe anzeigen.\n  --version            Die Version anzeigen.\n"
 
 #: src/main.vala:116
 msgid "Invalid arguments. See --help.\n"

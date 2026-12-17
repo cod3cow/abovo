@@ -1,5 +1,5 @@
 {
-  "about": "Shared test cases for the pure logic of FromScratch 2.0 (SPEC.md). Both native test suites load this file. Lines are 0-based, columns are UTF-16 code units unless stated otherwise. Sections marked verifiedAgainst1x are checked against the 1.6.0 implementation by verify-against-1x.mjs.",
+  "about": "Shared test cases for the pure logic of Abovo (SPEC.md). Both native test suites load this file. Lines are 0-based, columns are UTF-16 code units unless stated otherwise. Sections marked verifiedAgainst1x are checked against the 1.6.0 implementation by verify-against-1x.mjs.",
 
   "indentColumn": {
     "verifiedAgainst1x": true,

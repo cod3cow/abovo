@@ -1,14 +1,15 @@
 {
-  "id": "eco.schmidt.FromScratch",
+  "id": "eco.schmidt.Abovo",
   "runtime": "org.gnome.Platform",
   "runtime-version": "50",
   "sdk": "org.gnome.Sdk",
-  "command": "fromscratch",
+  "command": "abovo",
   "separate-locales": false,
-  "finish-args": ["--share=ipc", "--socket=wayland", "--socket=fallback-x11", "--filesystem=~/.fromscratch:create"],
+  "finish-args": ["--share=ipc", "--socket=wayland", "--socket=fallback-x11", "--filesystem=~/.abovo:create",
+                  "--filesystem=~/.fromscratch:ro"],
   "modules": [
     {
-      "name": "fromscratch",
+      "name": "abovo",
       "buildsystem": "meson",
       "subdir": "linux",
       "config-opts": ["--buildtype=release"],

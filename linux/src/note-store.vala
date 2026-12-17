@@ -60,6 +60,28 @@ class NoteStore : Object {
     write (content_path, contents);
   }
 
+  // Copies a FromScratch profile into this one while it has no note (SPEC 1.5).
+  public void import_from (string source) {
+    if (FileUtils.test (content_path, FileTest.EXISTS)
+        || !FileUtils.test (Path.build_filename (source, "content.txt"), FileTest.IS_REGULAR))
+      return;
+    string[] names = { "folds", "fontSize", "windowstate", "theme", "lightTheme", "content.txt" };
+    foreach (unowned string name in names) {
+      var from = Path.build_filename (source, name);
+      var to = Path.build_filename (directory, name);
+      if (!FileUtils.test (from, FileTest.IS_REGULAR) || FileUtils.test (to, FileTest.EXISTS))
+        continue;
+      try {
+        uint8[] bytes;
+        FileUtils.get_data (from, out bytes);
+        // g_file_get_contents terminates the buffer, so it is a valid string of this length.
+        write (to, (string) bytes, bytes.length);
+      } catch (Error error) {
+        stderr.printf ("Could not import %s: %s\n", name, error.message);
+      }
+    }
+  }
+
   public double load_font_scale () {
     var value = read_setting ("fontSize");
     if (value == null)
@@ -220,10 +242,10 @@ class NoteStore : Object {
     write (folds_path, writer.to_data (null));
   }
 
-  private static void write (string path, string contents) throws Error {
+  private static void write (string path, string contents, ssize_t length = -1) throws Error {
     var temporary_path = path + ".tmp";
     FileUtils.set_contents_full (
-      temporary_path, contents, contents.length,
+      temporary_path, contents, length < 0 ? contents.length : length,
       FileSetContentsFlags.CONSISTENT | FileSetContentsFlags.DURABLE, 0600);
     if (FileUtils.rename (temporary_path, path) != 0) {
       var reason = Posix.strerror (Posix.errno);

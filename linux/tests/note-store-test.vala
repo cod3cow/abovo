@@ -10,7 +10,7 @@ private void test_settings_from_shared_data_directories () {
     foreach (unowned Json.Node entry in examples.get_elements ()) {
       var item = entry.get_object ();
       var name = item.get_string_member ("dir");
-      var directory = DirUtils.make_tmp ("fromscratch-settings-XXXXXX");
+      var directory = DirUtils.make_tmp ("abovo-settings-XXXXXX");
       try {
         foreach (var key in names) {
           var path = Path.build_filename (fixtures, name, key);
@@ -231,7 +231,7 @@ private void test_shared_folding_cases () {
 
 private void check_round_trip (string fixture_name) {
   try {
-    var directory = DirUtils.make_tmp ("fromscratch-test-XXXXXX");
+    var directory = DirUtils.make_tmp ("abovo-test-XXXXXX");
     var content_path = Path.build_filename (directory, "content.txt");
     var theme_path = Path.build_filename (directory, "lightTheme");
     try {
@@ -270,9 +270,83 @@ private void test_legacy_note_can_be_edited_and_reopened () {
   check_round_trip ("v1.6.0-dark");
 }
 
+private void remove_tree (string directory) {
+  try {
+    var entries = Dir.open (directory);
+    string? name;
+    while ((name = entries.read_name ()) != null) {
+      var path = Path.build_filename (directory, name);
+      if (FileUtils.test (path, FileTest.IS_DIR) && !FileUtils.test (path, FileTest.IS_SYMLINK))
+        remove_tree (path);
+      else
+        FileUtils.remove (path);
+    }
+  } catch (FileError error) {
+  }
+  DirUtils.remove (directory);
+}
+
+private string read_file (string directory, string name) throws Error {
+  string contents;
+  FileUtils.get_contents (Path.build_filename (directory, name), out contents);
+  return contents;
+}
+
+private void test_import_copies_a_fromscratch_profile_once () {
+  try {
+    var source = DirUtils.make_tmp ("abovo-import-source-XXXXXX");
+    var target = DirUtils.make_tmp ("abovo-import-target-XXXXXX");
+    var empty = DirUtils.make_tmp ("abovo-import-empty-XXXXXX");
+    try {
+      var fixture = Path.build_filename (fixtures, "v1.6.0-dark");
+      string[] copied = { "content.txt", "folds", "fontSize", "lightTheme", "theme", "windowstate" };
+      foreach (unowned string name in copied)
+        FileUtils.set_contents (Path.build_filename (source, name), read_file (fixture, name));
+      FileUtils.set_contents (Path.build_filename (source, "hideUpdateMessage"), "{\"version\":\"1.6.1\"}");
+      FileUtils.set_contents (Path.build_filename (source, "unknown"), "x");
+      assert (DirUtils.create (Path.build_filename (source, "dev"), 0700) == 0);
+      FileUtils.set_contents (Path.build_filename (source, "dev", "content.txt"), "dev");
+      // A setting chosen in Abovo before the import wins over the imported one.
+      FileUtils.set_contents (Path.build_filename (target, "fontSize"), "2");
+
+      var store = new NoteStore (target);
+      store.import_from (source);
+      assert (store.load () == read_file (fixture, "content.txt"));
+      foreach (unowned string name in copied)
+        if (name != "fontSize")
+          assert (read_file (target, name) == read_file (fixture, name));
+      assert (read_file (target, "fontSize") == "2");
+      foreach (unowned string name in new string[] { "hideUpdateMessage", "unknown", "dev", "content.txt.tmp" })
+        assert (!FileUtils.test (Path.build_filename (target, name), FileTest.EXISTS));
+      assert (!FileUtils.test (Path.build_filename (source, ".lock"), FileTest.EXISTS));
+
+      // An existing note is never replaced.
+      store.save ("mine");
+      FileUtils.set_contents (Path.build_filename (source, "content.txt"), "theirs");
+      store.import_from (source);
+      assert (store.load () == "mine");
+      assert (read_file (source, "content.txt") == "theirs");
+
+      // Settings alone are not a profile, and a missing source is fine.
+      FileUtils.remove (Path.build_filename (source, "content.txt"));
+      var fresh = new NoteStore (empty);
+      fresh.import_from (source);
+      fresh.import_from (Path.build_filename (source, "missing"));
+      assert (fresh.load () == null);
+      assert (!FileUtils.test (Path.build_filename (empty, "theme"), FileTest.EXISTS));
+    } finally {
+      remove_tree (source);
+      remove_tree (target);
+      remove_tree (empty);
+    }
+  } catch (Error error) {
+    Test.fail_printf ("%s", error.message);
+  }
+}
+
 private void test_missing_and_empty_note_are_distinct () {
   try {
-    var directory = DirUtils.make_tmp ("fromscratch-test-XXXXXX");
+    var directory = DirUtils.make_tmp ("abovo-test-XXXXXX");
     try {
       var store = new NoteStore (directory);
       assert (store.load () == null);
@@ -290,7 +364,7 @@ private void test_missing_and_empty_note_are_distinct () {
 
 private void test_failed_save_can_be_retried () {
   try {
-    var directory = DirUtils.make_tmp ("fromscratch-test-XXXXXX");
+    var directory = DirUtils.make_tmp ("abovo-test-XXXXXX");
     var temporary = Path.build_filename (directory, "content.txt.tmp");
     try {
       var store = new NoteStore (directory);
@@ -329,6 +403,7 @@ int main (string[] args) {
   Test.add_func ("/editing/shared-checkbox-cases", test_shared_checkbox_cases);
   Test.add_func ("/editing/move-and-delete-lines", test_line_operations_keep_selection_and_delimiters);
   Test.add_func ("/note-store/legacy-round-trip", test_legacy_note_can_be_edited_and_reopened);
+  Test.add_func ("/note-store/import-fromscratch", test_import_copies_a_fromscratch_profile_once);
   Test.add_func ("/note-store/missing-and-empty", test_missing_and_empty_note_are_distinct);
   Test.add_func ("/note-store/failed-save-and-retry", test_failed_save_can_be_retried);
   return Test.run ();

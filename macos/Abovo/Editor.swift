@@ -47,11 +47,11 @@ final class Editor: NSObject, NSApplicationDelegate, NSWindowDelegate, NSTextVie
       backing: .buffered, defer: false)
     super.init()
 
-    window.title = "FromScratch"
+    window.title = "Abovo"
     window.titleVisibility = .hidden
     window.titlebarAppearsTransparent = true
     window.titlebarSeparatorStyle = .none
-    window.toolbar = NSToolbar(identifier: NSToolbar.Identifier("FromScratch"))
+    window.toolbar = NSToolbar(identifier: NSToolbar.Identifier("Abovo"))
     window.toolbarStyle = .unified
     window.showsToolbarButton = false
     window.isMovableByWindowBackground = true
@@ -339,7 +339,7 @@ final class Editor: NSObject, NSApplicationDelegate, NSWindowDelegate, NSTextVie
         if response == .alertFirstButtonReturn { NSWorkspace.shared.open(latest.page) }
       }
     } else {
-      alert.messageText = String(localized: "FromScratch is up to date.")
+      alert.messageText = String(localized: "Abovo is up to date.")
       alert.informativeText = String(localized: "You are using version \(currentVersion.description).")
       alert.addButton(withTitle: "OK")
       alert.beginSheetModal(for: window)
@@ -363,7 +363,7 @@ final class Editor: NSObject, NSApplicationDelegate, NSWindowDelegate, NSTextVie
     warning.isHidden = error == nil
     if let error {
       fputs("Could not save changes: \(error.localizedDescription)\n", stderr)
-      warning.stringValue = String(localized: "Could not save your changes. FromScratch will retry after the next edit.")
+      warning.stringValue = String(localized: "Could not save your changes. Abovo will retry after the next edit.")
       if firstWarning && NSWorkspace.shared.isVoiceOverEnabled {
         NSAccessibility.post(
           element: warning, notification: .announcementRequested,
@@ -417,19 +417,19 @@ final class Editor: NSObject, NSApplicationDelegate, NSWindowDelegate, NSTextVie
   private func installMenu() {
     let menu = NSMenu()
     let appItem = NSMenuItem()
-    let appMenu = NSMenu(title: "FromScratch")
-    appMenu.addItem(withTitle: String(localized: "About FromScratch"), action: #selector(showAbout(_:)), keyEquivalent: "").target = self
+    let appMenu = NSMenu(title: "Abovo")
+    appMenu.addItem(withTitle: String(localized: "About Abovo"), action: #selector(showAbout(_:)), keyEquivalent: "").target = self
     appMenu.addItem(withTitle: String(localized: "Website"), action: #selector(openWebsite(_:)), keyEquivalent: "").target = self
     appMenu.addItem(withTitle: String(localized: "Support"), action: #selector(openSupport(_:)), keyEquivalent: "").target = self
     appMenu.addItem(withTitle: String(localized: "Check for Updates…"), action: #selector(checkForUpdates(_:)), keyEquivalent: "").target = self
     appMenu.addItem(.separator())
-    appMenu.addItem(withTitle: String(localized: "Hide FromScratch"), action: #selector(NSApplication.hide(_:)), keyEquivalent: "h")
+    appMenu.addItem(withTitle: String(localized: "Hide Abovo"), action: #selector(NSApplication.hide(_:)), keyEquivalent: "h")
     let hideOthers = appMenu.addItem(withTitle: String(localized: "Hide Others"), action: #selector(NSApplication.hideOtherApplications(_:)),
       keyEquivalent: "h")
     hideOthers.keyEquivalentModifierMask = [.command, .option]
     appMenu.addItem(withTitle: String(localized: "Show All"), action: #selector(NSApplication.unhideAllApplications(_:)), keyEquivalent: "")
     appMenu.addItem(.separator())
-    appMenu.addItem(withTitle: String(localized: "Quit FromScratch"), action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
+    appMenu.addItem(withTitle: String(localized: "Quit Abovo"), action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
     appItem.submenu = appMenu
     menu.addItem(appItem)
 

@@ -20,10 +20,10 @@ jobs:
         run: linux/package.sh --disable-rofiles-fuse
       - name: Install bundle and smoke-test it
         run: |
-          flatpak install --user --noninteractive -y --bundle release/native/FromScratch-*-x86_64.flatpak
+          flatpak install --user --noninteractive -y --bundle release/native/Abovo-*-x86_64.flatpak
           dbus-run-session -- xvfb-run -a python3 linux/tests/flatpak-smoke-test.py
       - uses: actions/upload-artifact@v7
         with:
-          name: FromScratch-x86_64-Flatpak
+          name: Abovo-x86_64-Flatpak
           path: release/native/*.flatpak
           if-no-files-found: error
