@@ -18,9 +18,9 @@ macos/Tests/                        XCTest and a portable launch test
 macos/package.sh                    Local DMG and ZIP build, signing and notarization
 macos/release.sh                    Build and upload notarized macOS assets to a draft
 linux/src/                          Vala/GTK app
-linux/data/                         Desktop and AppStream metadata
+linux/data/                         Desktop and AppStream metadata with its screenshots
 linux/po/                           gettext translations
-linux/eco.schmidt.Abovo.json        GNOME 50 Flatpak manifest
+linux/eco.schmidt.Abovo.json        GNOME 51 Flatpak manifest
 linux/package.sh                    Flatpak build and bundle
 linux/tests/                        GLib tests, X11 and installed Flatpak smoke tests
 shared/fixtures/                    1.x data directories and shared logic test cases

@@ -2,6 +2,8 @@
 
 # Abovo
 
+<img src="linux/data/screenshots/light.png" width="435" alt="Abovo in the light appearance"> <img src="linux/data/screenshots/dark.png" width="435" alt="Abovo in the dark appearance">
+
 Abovo is a small scratchpad for quick notes and to-dos. It saves as you type and keeps your
 note in a plain-text file. Use indentation to organise longer notes, fold sections and turn lines
 into checkboxes.

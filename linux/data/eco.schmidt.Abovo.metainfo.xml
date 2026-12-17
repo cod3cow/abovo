@@ -15,12 +15,29 @@
   </developer>
   <url type="homepage">https://github.com/cod3cow/abovo</url>
   <url type="bugtracker">https://github.com/cod3cow/abovo/issues</url>
+  <url type="vcs-browser">https://github.com/cod3cow/abovo</url>
   <launchable type="desktop-id">eco.schmidt.Abovo.desktop</launchable>
   <provides>
     <binary>abovo</binary>
   </provides>
   <translation type="gettext">abovo</translation>
   <content_rating type="oars-1.1"/>
+  <branding>
+    <color type="primary" scheme_preference="light">#ffd257</color>
+    <color type="primary" scheme_preference="dark">#8f5e00</color>
+  </branding>
+  <screenshots>
+    <screenshot type="default">
+      <caption>The note in the light appearance</caption>
+      <caption xml:lang="de">Die Notiz im hellen Erscheinungsbild</caption>
+      <image type="source" width="870" height="610">https://raw.githubusercontent.com/cod3cow/abovo/main/linux/data/screenshots/light.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>The note in the dark appearance</caption>
+      <caption xml:lang="de">Die Notiz im dunklen Erscheinungsbild</caption>
+      <image type="source" width="870" height="610">https://raw.githubusercontent.com/cod3cow/abovo/main/linux/data/screenshots/dark.png</image>
+    </screenshot>
+  </screenshots>
   <releases>
     <release version="2.1.0" type="stable" date="2026-12-17">
       <description>
